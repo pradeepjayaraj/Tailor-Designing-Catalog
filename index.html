@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <h1>Tailor Studio</h1>
+        <p>Handcrafted blouses tailored to your story.</p>
+
+        <!-- CATEGORY FILTER -->
+        <nav class="menu">
+          <button class="menu__btn" data-category="all">All</button>
+          <button class="menu__btn" data-category="normal">Normal Blouse</button>
+          <button class="menu__btn" data-category="design">Design Blouse</button>
+          <button class="menu__btn" data-category="embroidering">Embroidering</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- CATALOG SECTION -->
+      <section class="catalog">
+        <div class="catalog__header">
+          <h2>Featured Collections</h2>
+
+          <div class="catalog__count">
+            <span id="total-count">0 designs</span>
+            <span id="total-value">₹0 total value</span>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="catalog__grid"></div>
+      </section>
+
+      <!-- ADMIN PANEL -->
+      <section class="admin-panel">
+        <div class="admin-panel__access">
+          <h3>Admin Access</h3>
+
+          <!-- LOGIN FORM -->
+          <div id="login-form" class="admin-panel__login">
+            <input
+              type="password"
+              id="admin-password"
+              placeholder="Enter password"
+            />
+            <button id="login-btn">Unlock</button>
+            <small>Hint: Ask the owner.</small>
+          </div>
+
+          <!-- ADMIN BADGE -->
+          <div id="admin-badge" class="admin-panel__badge hidden">
+            <span>Admin Mode</span>
+            <button id="logout-btn">Lock</button>
+          </div>
+        </div>
+
+        <!-- ADD NEW DESIGN FORM -->
+        <form id="design-form" class="admin-form hidden">
+          <h4>Add or Update Design</h4>
+
+          <div class="form__group">
+            <label>Design name</label>
+            <input id="design-name" type="text" required />
+          </div>
+
+          <div class="form__group">
+            <label>Category</label>
+            <select id="design-category" required>
+              <option value="">Select category</option>
+              <option value="normal">Normal</option>
+              <option value="design">Design</option>
+              <option value="embroidering">Embroidering</option>
+            </select>
+          </div>
+
+          <div class="form__group">
+            <label>Price (₹)</label>
+            <input id="design-price" type="number" min="0" required />
+          </div>
+
+          <div class="form__group">
+            <label>Image URLs</label>
+            <textarea
+              id="design-images"
+              rows="2"
+              placeholder="image1.jpg, image2.jpg"
+              required
+            ></textarea>
+            <small class="form__hint">
+              Paste multiple links separated by commas.
+            </small>
+          </div>
+
+          <div class="form__group">
+            <label>Notes</label>
+            <textarea
+              id="design-notes"
+              rows="2"
+              placeholder="Describe design details"
+            ></textarea>
+          </div>
+
+          <div class="form__actions">
+            <button type="submit">Save Design</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- IMAGE MODAL -->
+    <div id="image-modal" class="modal hidden">
+      <div class="modal__content">
+        <button id="modal-close" class="modal__close">×</button>
+
+        <div class="modal__viewer">
+          <button id="modal-prev" class="modal__nav">‹</button>
+          <img id="modal-image" alt="Preview Image" />
+          <button id="modal-next" class="modal__nav">›</button>
+        </div>
+
+        <p id="modal-title"></p>
+        <div id="modal-thumbs" class="modal__thumbs hidden"></div>
+      </div>
+    </div>
+
+    <!-- CARD TEMPLATE -->
+    <template id="card-template">
+      <article class="card">
+        <div class="card__media">
+          <img />
+          <button class="card__zoom">View full</button>
+        </div>
+
+        <div class="card__thumbs hidden"></div>
+
+        <div class="card__body">
+          <span class="card__category"></span>
+          <h3 class="card__title"></h3>
+          <p class="card__notes"></p>
+
+          <div class="card__footer">
+            <span class="card__price"></span>
+            <button class="card__remove hidden">Remove</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
